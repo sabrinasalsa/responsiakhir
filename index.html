@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetLab Spin — Praktikum Jaringan Komputer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="5" r="2.5"></circle>
+          <circle cx="5" cy="19" r="2.5"></circle>
+          <circle cx="19" cy="19" r="2.5"></circle>
+          <line x1="12" y1="7.5" x2="6.2" y2="16.8"></line>
+          <line x1="12" y1="7.5" x2="17.8" y2="16.8"></line>
+          <line x1="7.5" y1="19" x2="16.5" y2="19"></line>
+        </svg>
+      </div>
+      <div>
+        <h1>NetLab Spin</h1>
+        <p class="brand-sub">Praktikum Jaringan Komputer • 11 Paket Soal</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions" id="topbar-actions-main">
+      <div class="mode-switch" role="tablist" aria-label="Pilih Mode">
+        <button id="btn-mode-spin" class="mode-btn active" role="tab" aria-selected="true">
+          🎲 Spin Acak
+        </button>
+        <button id="btn-mode-cards" class="mode-btn" role="tab" aria-selected="false">
+          👆 Pilih Sendiri
+        </button>
+      </div>
+      <button id="btn-sound" class="icon-btn" title="Toggle Suara" aria-label="Toggle Suara">🔊</button>
+    </div>
+
+    <div class="topbar-actions hidden" id="topbar-actions-paket">
+      <button id="btn-back" class="secondary-btn">← Semua 11 Paket</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: GRID 11 KARTU (SPIN ACAK & PILIH SENDIRI) -->
+    <section id="view-main" class="view active">
+      <div class="banner-card">
+        <div class="banner-text">
+          <div class="banner-meta">
+            <span id="mode-badge" class="badge">Mode Spin Acak</span>
+            <span class="meta-text">11 Paket • 6 Soal / Paket</span>
+          </div>
+          <h2 id="banner-title">Tekan tombol putar untuk mengundi 1 dari 11 paket praktikum</h2>
+          <p id="banner-sub">Setiap paket berisi 5 soal teori konsep jaringan dan 1 soal studi kasus troubleshooting.</p>
+        </div>
+        <div class="banner-action">
+          <button id="btn-spin" class="primary-btn">🎲 Putar Paket</button>
+        </div>
+      </div>
+
+      <div id="cards-grid" class="cards-grid"></div>
+    </section>
+
+    <!-- VIEW 2: DETAIL PAKET (6 SOAL SLIDER) -->
+    <section id="view-paket" class="view">
+      <div class="carousel-dots top-dots" id="carousel-dots"></div>
+
+      <div class="carousel-wrapper">
+        <button id="btn-prev" class="nav-arrow prev" aria-label="Soal Sebelumnya">←</button>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track"></div>
+        </div>
+
+        <button id="btn-next" class="nav-arrow next" aria-label="Soal Berikutnya">→</button>
+      </div>
+
+      <div class="paket-bottom-bar">
+        <button id="btn-back-bottom" class="secondary-btn">🎲 Pilih / Spin Paket Lain</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL HASIL SPIN -->
+  <div id="spin-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-confetti">🎉</div>
+      <span class="badge">TERPILIH!</span>
+      <h2 id="modal-paket-title">Paket 1</h2>
+      <p id="modal-paket-sub">6 Soal (5 Teori + 1 Studi Kasus)</p>
+      <div class="modal-actions">
+        <button id="btn-open-paket" class="primary-btn">Buka 6 Soal →</button>
+        <button id="btn-spin-again" class="secondary-btn">Putar Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
